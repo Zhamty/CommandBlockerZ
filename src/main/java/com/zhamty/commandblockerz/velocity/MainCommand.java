@@ -25,7 +25,7 @@ public class MainCommand implements SimpleCommand {
 
     @Override
     public boolean hasPermission(final Invocation invocation) {
-        return invocation.source().hasPermission("easycommandblocker.admin");
+        return invocation.source().hasPermission("commandblockerz.admin") || invocation.source().hasPermission("easycommandblocker.admin");
     }
 
     public void reload(CommandSource source){

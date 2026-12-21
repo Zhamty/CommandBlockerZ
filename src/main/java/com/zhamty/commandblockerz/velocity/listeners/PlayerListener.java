@@ -33,7 +33,7 @@ public class PlayerListener {
                 return;
             }
 
-            if(player.hasPermission("easycommandblocker.bypass.commands")){
+            if(player.hasPermission("commandblockerz.bypass.commands") || player.hasPermission("easycommandblocker.bypass.commands")){
                 return;
             }
 
@@ -60,7 +60,7 @@ public class PlayerListener {
     @Subscribe(order = PostOrder.FIRST)
     public void onTab(PlayerAvailableCommandsEvent event){
         Player player = event.getPlayer();
-        if(player.hasPermission("easycommandblocker.bypass.tab")){
+        if(player.hasPermission("commandblockerz.bypass.tab") || player.hasPermission("easycommandblocker.bypass.tab")){
             return;
         }
 

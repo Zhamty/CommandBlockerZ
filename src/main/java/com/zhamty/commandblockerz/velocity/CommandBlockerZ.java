@@ -20,8 +20,8 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import java.nio.file.Path;
 import java.util.logging.Logger;
 
-@Plugin(id = "easycommandblocker", name = "CommandBlockerZ",
-        version = "1.20.1", authors = {"Ajneb97"})
+@Plugin(id = "commandblockerz", name = "CommandBlockerZ",
+        version = "2.0.0", authors = {"zhamty"})
 public class CommandBlockerZ {
 
     private final ProxyServer server;
@@ -29,7 +29,7 @@ public class CommandBlockerZ {
     private final Path dataDirectory;
     private CommandsManager commandsManager;
     private ConfigManager configManager;
-    public String prefix = "<dark_gray>[<aqua>Easy<blue>CommandBlocker<dark_gray>]";
+    public String prefix = "<dark_gray>[<aqua>Command<blue>BlockerZ<dark_gray>]";
     private final PluginContainer container;
 
     private UpdateCheckerManager updateCheckerManager;
@@ -50,8 +50,8 @@ public class CommandBlockerZ {
         commandsManager = new CommandsManager(configManager.getConfig());
 
         server.getEventManager().register(this, new PlayerListener(this));
-        CommandMeta meta = server.getCommandManager().metaBuilder("easycommandblocker")
-                .aliases("ecb").build();
+        CommandMeta meta = server.getCommandManager().metaBuilder("commandblockerz")
+                .aliases("cbz", "easycommandblocker", "ecb").build();
         server.getCommandManager().register(meta, new MainCommand(this));
 
         server.getChannelRegistrar().register(PluginMessagingUtils.IDENTIFIER);
@@ -88,7 +88,7 @@ public class CommandBlockerZ {
             String latestVersion = result.getLatestVersion();
             if(latestVersion != null){
                 getServer().getConsoleCommandSource().sendMessage(MiniMessage.miniMessage().deserialize(prefix+" <red>There is a new version available. <yellow>(<gray>"+latestVersion+"<yellow>)"));
-                getServer().getConsoleCommandSource().sendMessage(MiniMessage.miniMessage().deserialize(prefix+" <red>You can download it at: <white>https://modrinth.com/plugin/easy-command-blocker"));
+                getServer().getConsoleCommandSource().sendMessage(MiniMessage.miniMessage().deserialize(prefix+" <red>You can download it at: <white>https://github.com/zhamty/CommandBlockerZ/releases"));
             }
         }else{
             getServer().getConsoleCommandSource().sendMessage(MiniMessage.miniMessage().deserialize(prefix+" <red>Error while checking update."));

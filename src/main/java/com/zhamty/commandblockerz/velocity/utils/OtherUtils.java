@@ -15,7 +15,7 @@ public class OtherUtils {
         ConfigStructure configStructure = commandsManager.getConfigStructure();
         for(TabCommandList t : configStructure.getTabCommandList()){
             String perm = t.getPermission();
-            if(player.hasPermission(perm)){
+            if(player.hasPermission(perm) || player.hasPermission(t.getLegacyPermission())){
                 permissions.add(perm);
             }
         }

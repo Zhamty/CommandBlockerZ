@@ -1,6 +1,7 @@
 # Here you can create different groups to show only certain commands
-# in tab completion. You must give the easycommandblocker.tab.<group>
-# permission to players for using this option.
+# in tab completion. You must give the commandblockerz.tab.<group>
+# permission to players for using this option. The legacy
+# easycommandblocker.tab.<group> permission is also accepted.
 # The default group will apply to ALL users that don't have a group permission set.
 # Don't remove the default group.
 tab:
@@ -26,7 +27,7 @@ tab:
 
 # Actions to be executed when a user tries to use a blocked command.
 blocked_command_default_actions:
-  - "message: &8[&b&lECB&8] &cYou don't have permissions to use that command."
+  - "message: &8[&b&lCBZ&8] &cYou don't have permissions to use that command."
   - "playsound: BLOCK_NOTE_BLOCK_PLING;10;0.1"
   - "title: 20;40;20;&cWhat are you doing?;&7Don't use that command!"
 
@@ -35,7 +36,7 @@ blocked_command_default_actions:
 update_notify: true
 
 # Option only in backend server.
-# Set it to true if you are using ECB in both the proxy and the backend.
+# Set it to true if you are using CommandBlockerZ in both the proxy and the backend.
 is_network: false
 
 # Option only in backend server.

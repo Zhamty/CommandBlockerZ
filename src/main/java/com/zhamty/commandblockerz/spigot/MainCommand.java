@@ -16,7 +16,7 @@ public class MainCommand implements CommandExecutor {
 	}
 
 	public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-		if(!sender.isOp() && !sender.hasPermission("easycommandblocker.admin")){
+		if(!sender.isOp() && !sender.hasPermission("commandblockerz.admin") && !sender.hasPermission("easycommandblocker.admin")){
 			return false;
 		}
 

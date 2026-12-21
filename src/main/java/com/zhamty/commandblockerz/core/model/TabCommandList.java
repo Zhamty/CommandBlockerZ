@@ -48,6 +48,10 @@ public class TabCommandList {
     }
 
     public String getPermission(){
+        return "commandblockerz.tab."+name;
+    }
+
+    public String getLegacyPermission(){
         return "easycommandblocker.tab."+name;
     }
 }

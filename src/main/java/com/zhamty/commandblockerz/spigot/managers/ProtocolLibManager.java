@@ -51,7 +51,7 @@ public class ProtocolLibManager {
                 if(event.isCancelled()){
                     return;
                 }
-                if(player.isOp() || player.hasPermission("easycommandblocker.bypass.tab")){
+                if(player.isOp() || player.hasPermission("commandblockerz.bypass.tab") || player.hasPermission("easycommandblocker.bypass.tab")){
                     return;
                 }
                 String message = (packet.getSpecificModifier(String.class).read(0));
@@ -87,7 +87,7 @@ public class ProtocolLibManager {
                 if(!playerIsLegacy || !OtherUtils.serverIsLegacy()){
                     return;
                 }
-                if(player.isOp() || player.hasPermission("easycommandblocker.bypass.tab")){
+                if(player.isOp() || player.hasPermission("commandblockerz.bypass.tab") || player.hasPermission("easycommandblocker.bypass.tab")){
                     return;
                 }
 

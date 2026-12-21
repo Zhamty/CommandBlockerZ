@@ -9,13 +9,13 @@ public class MainCommand extends Command {
 
 	private CommandBlockerZ plugin;
 	public MainCommand(CommandBlockerZ plugin){
-		super("ecb");
+		super("commandblockerz", null, "cbz", "easycommandblocker", "ecb");
         this.plugin = plugin;
 	}
 
     @Override
     public void execute(CommandSender sender, String[] args) {
-        if(sender.hasPermission("easycommandblocker.admin")){
+        if(sender.hasPermission("commandblockerz.admin") || sender.hasPermission("easycommandblocker.admin")){
             if(args.length >= 1){
                 if(args[0].equalsIgnoreCase("reload")){
                     reload(sender);

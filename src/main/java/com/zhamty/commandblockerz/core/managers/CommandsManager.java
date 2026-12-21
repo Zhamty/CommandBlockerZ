@@ -65,7 +65,7 @@ public  class CommandsManager {
             }
 
             String perm = t.getPermission();
-            if(permissions.contains(perm)){
+            if(permissions.contains(perm) || permissions.contains(t.getLegacyPermission())){
                 if(t.getPriority() > currentPriority){
                     currentTab = t;
                     currentPriority = t.getPriority();

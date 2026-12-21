@@ -93,7 +93,7 @@ public class ConfigManager {
                 list.add("/bungee");
                 yamlFile.set("custom_commands_actions.example1.commands", list);
                 list = new ArrayList<String>();
-                list.add("message: &8[&b&lECB&8] &cYou can't see the BungeeCord version!");
+                list.add("message: &8[&b&lCBZ&8] &cYou can't see the BungeeCord version!");
                 yamlFile.set("custom_commands_actions.example1.actions", list);
                 yamlFile.save();
                 yamlFile.load();
@@ -101,7 +101,7 @@ public class ConfigManager {
 
             if(!configText.contains("blocked_command_default_actions:")){
                 List<String> list = new ArrayList<String>();
-                list.add("message: &8[&b&lECB&8] &cYou don't have permissions to use that command.");
+                list.add("message: &8[&b&lCBZ&8] &cYou don't have permissions to use that command.");
                 list.add("playsound: BLOCK_NOTE_BLOCK_PLING;10;0.1");
                 list.add("title: 20;40;20;&cWhat are you doing?;&7Don't use that command!");
                 yamlFile.set("blocked_command_default_actions", list);

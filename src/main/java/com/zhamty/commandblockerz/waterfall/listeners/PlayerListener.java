@@ -1,6 +1,7 @@
 package com.zhamty.commandblockerz.waterfall.listeners;
 
 import com.zhamty.commandblockerz.core.managers.CommandsManager;
+import com.zhamty.commandblockerz.core.model.TabCommandList;
 import com.zhamty.commandblockerz.core.model.internal.UseCommandResult;
 import com.zhamty.commandblockerz.waterfall.CommandBlockerZ;
 import com.zhamty.commandblockerz.waterfall.api.CommandBlockedEvent;
@@ -34,7 +35,7 @@ public class PlayerListener implements Listener {
             if(!command.startsWith("/")){
                 return;
             }
-            if(player.hasPermission("easycommandblocker.bypass.commands")){
+            if(player.hasPermission("commandblockerz.bypass.commands") || player.hasPermission("easycommandblocker.bypass.commands")){
                 return;
             }
 
@@ -61,12 +62,17 @@ public class PlayerListener implements Listener {
         if(event.getReceiver() instanceof ProxiedPlayer) {
             ProxiedPlayer player = (ProxiedPlayer) event.getReceiver();
 
-            if(player.hasPermission("easycommandblocker.bypass.tab")){
+            if(player.hasPermission("commandblockerz.bypass.tab") || player.hasPermission("easycommandblocker.bypass.tab")){
                 return;
             }
 
             CommandsManager commandsManager = plugin.getCommandsManager();
             List<String> permissions = new ArrayList<String>(player.getPermissions());
+            for(TabCommandList tab : commandsManager.getConfigStructure().getTabCommandList()){
+                if(player.hasPermission(tab.getLegacyPermission()) && !permissions.contains(tab.getPermission())){
+                    permissions.add(tab.getPermission());
+                }
+            }
             List<String> commands = commandsManager.getTabCommands(permissions);
 
             Map<String, Command> serverCommands = event.getCommands();

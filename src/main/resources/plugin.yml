@@ -3,9 +3,9 @@ version: ${project.version}
 name: CommandBlockerZ
 api-version: 1.13
 softdepend: [ViaVersion,ProtocolLib]
-author: Ajneb97
+author: zhamty
 
 commands:
-  easycommandblocker:
+  commandblockerz:
     description: Main command of CommandBlockerZ
-    aliases: [ecb]
+    aliases: [cbz, easycommandblocker, ecb]

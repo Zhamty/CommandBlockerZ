@@ -1,4 +1,4 @@
 main: com.zhamty.commandblockerz.waterfall.CommandBlockerZ
 version: ${project.version}
 name: CommandBlockerZ
-author: Ajneb97
+author: zhamty

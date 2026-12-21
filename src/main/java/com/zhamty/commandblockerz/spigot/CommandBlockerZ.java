@@ -19,7 +19,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class CommandBlockerZ extends JavaPlugin {
 
-    public static String prefix = "&8[&bEasy&9CommandBlocker&8]";
+    public static String prefix = "&8[&bCommand&9BlockerZ&8]";
     private PluginDescriptionFile pdfFile = getDescription();
     public String version = pdfFile.getVersion();
     public static ServerVersion serverVersion;
@@ -45,7 +45,7 @@ public class CommandBlockerZ extends JavaPlugin {
         viaVersionManager = new ViaVersionManager(this);
 
         Bukkit.getConsoleSender().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eHas been enabled! &fVersion: "+version));
-        Bukkit.getConsoleSender().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eThanks for using my plugin!   &f~Ajneb97"));
+        Bukkit.getConsoleSender().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eFork of EasyCommandBlocker by Ajneb97"));
 
         updateCheckerManager = new UpdateCheckerManager(version);
         updateMessage(updateCheckerManager.check());
@@ -118,7 +118,7 @@ public class CommandBlockerZ extends JavaPlugin {
     }
 
     public void registerCommands(){
-        this.getCommand("ecb").setExecutor(new MainCommand(this));
+        this.getCommand("commandblockerz").setExecutor(new MainCommand(this));
     }
 
     public void registerEvents() {
@@ -154,7 +154,7 @@ public class CommandBlockerZ extends JavaPlugin {
             String latestVersion = result.getLatestVersion();
             if(latestVersion != null){
                 Bukkit.getConsoleSender().sendMessage(MessagesUtils.getColoredMessage("&cThere is a new version available. &e(&7"+latestVersion+"&e)"));
-                Bukkit.getConsoleSender().sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &fhttps://modrinth.com/plugin/easy-command-blocker"));
+                Bukkit.getConsoleSender().sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &fhttps://github.com/zhamty/CommandBlockerZ/releases"));
             }
         }else{
             Bukkit.getConsoleSender().sendMessage(MessagesUtils.getColoredMessage(prefix+" &cError while checking update."));

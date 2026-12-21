@@ -15,7 +15,7 @@ import net.md_5.bungee.api.plugin.PluginManager;
 
 public class CommandBlockerZ extends Plugin {
 
-    public String prefix = "&8[&bEasy&9CommandBlocker&8]";
+    public String prefix = "&8[&bCommand&9BlockerZ&8]";
     private PluginDescription pdfFile = getDescription();
     public String version = pdfFile.getVersion();
 
@@ -33,7 +33,7 @@ public class CommandBlockerZ extends Plugin {
         registerEvents();
 
         ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eHas been enabled! &fVersion: "+version));
-        ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eThanks for using my plugin!   &f~Ajneb97"));
+        ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eFork of EasyCommandBlocker by Ajneb97"));
 
         updateCheckerManager = new UpdateCheckerManager(version);
         updateMessage(updateCheckerManager.check());
@@ -66,7 +66,7 @@ public class CommandBlockerZ extends Plugin {
             String latestVersion = result.getLatestVersion();
             if(latestVersion != null){
                 ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage("&cThere is a new version available. &e(&7"+latestVersion+"&e)"));
-                ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &fhttps://modrinth.com/plugin/easy-command-blocker"));
+                ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &fhttps://github.com/zhamty/CommandBlockerZ/releases"));
             }
         }else{
             ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &cError while checking update."));

@@ -26,7 +26,7 @@ public class PlayerListener implements Listener {
     public void executeCommand(PlayerCommandPreprocessEvent event){
         Player player = event.getPlayer();
         String command = event.getMessage();
-        if(player.isOp() || player.hasPermission("easycommandblocker.bypass.commands")){
+        if(player.isOp() || player.hasPermission("commandblockerz.bypass.commands") || player.hasPermission("easycommandblocker.bypass.commands")){
             return;
         }
 
@@ -51,9 +51,9 @@ public class PlayerListener implements Listener {
     public void updateNotification(PlayerJoinEvent event){
         Player player = event.getPlayer();
         String latestVersion = plugin.getUpdateCheckerManager().getLatestVersion();
-        if(player.isOp() && plugin.getConfigManager().getConfig().getBoolean("update_notify") && !plugin.version.equals(latestVersion)){
+        if(player.isOp() && plugin.getConfigManager().getConfig().getBoolean("update_notify") && latestVersion != null && !plugin.version.equals(latestVersion)){
             player.sendMessage(MessagesUtils.getColoredMessage(plugin.prefix+" &cThere is a new version available. &e(&7"+latestVersion+"&e)"));
-            player.sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &ahttps://modrinth.com/plugin/easy-command-blocker"));
+            player.sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &ahttps://github.com/zhamty/CommandBlockerZ/releases"));
         }
     }
 }
