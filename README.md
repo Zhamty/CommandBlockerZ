@@ -32,7 +32,7 @@ The equivalent `easycommandblocker.*` permissions are also accepted. See `config
 Requires **JDK 21 or newer** and Maven.
 
 ```bash
-git clone https://github.com/zhamty/CommandBlockerZ.git
+git clone https://github.com/Zhamty/CommandBlockerZ.git
 cd CommandBlockerZ
 mvn clean package
 ```
@@ -47,4 +47,4 @@ Automatic update checking is currently disabled because CommandBlockerZ is not p
 
 This is a fork of EasyCommandBlocker, created by **Ajneb97**, and is distributed under the **MIT License**. The original copyright notice is preserved in `LICENSE`; see `NOTICE` for attribution details.
 
-If you want to support development, use the Sponsors button on the [GitHub repository](https://github.com/zhamty/CommandBlockerZ).
+If you want to support development, use the Sponsors button on the [GitHub repository](https://github.com/Zhamty/CommandBlockerZ).

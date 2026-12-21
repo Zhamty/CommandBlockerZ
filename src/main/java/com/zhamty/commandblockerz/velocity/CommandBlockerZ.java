@@ -88,7 +88,7 @@ public class CommandBlockerZ {
             String latestVersion = result.getLatestVersion();
             if(latestVersion != null){
                 getServer().getConsoleCommandSource().sendMessage(MiniMessage.miniMessage().deserialize(prefix+" <red>There is a new version available. <yellow>(<gray>"+latestVersion+"<yellow>)"));
-                getServer().getConsoleCommandSource().sendMessage(MiniMessage.miniMessage().deserialize(prefix+" <red>You can download it at: <white>https://github.com/zhamty/CommandBlockerZ/releases"));
+                getServer().getConsoleCommandSource().sendMessage(MiniMessage.miniMessage().deserialize(prefix+" <red>You can download it at: <white>https://github.com/Zhamty/CommandBlockerZ/releases"));
             }
         }else{
             getServer().getConsoleCommandSource().sendMessage(MiniMessage.miniMessage().deserialize(prefix+" <red>Error while checking update."));

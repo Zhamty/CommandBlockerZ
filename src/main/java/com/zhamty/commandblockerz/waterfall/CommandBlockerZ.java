@@ -66,7 +66,7 @@ public class CommandBlockerZ extends Plugin {
             String latestVersion = result.getLatestVersion();
             if(latestVersion != null){
                 ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage("&cThere is a new version available. &e(&7"+latestVersion+"&e)"));
-                ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &fhttps://github.com/zhamty/CommandBlockerZ/releases"));
+                ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &fhttps://github.com/Zhamty/CommandBlockerZ/releases"));
             }
         }else{
             ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &cError while checking update."));

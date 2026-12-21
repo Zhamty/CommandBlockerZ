@@ -53,7 +53,7 @@ public class PlayerListener implements Listener {
         String latestVersion = plugin.getUpdateCheckerManager().getLatestVersion();
         if(player.isOp() && plugin.getConfigManager().getConfig().getBoolean("update_notify") && latestVersion != null && !plugin.version.equals(latestVersion)){
             player.sendMessage(MessagesUtils.getColoredMessage(plugin.prefix+" &cThere is a new version available. &e(&7"+latestVersion+"&e)"));
-            player.sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &ahttps://github.com/zhamty/CommandBlockerZ/releases"));
+            player.sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &ahttps://github.com/Zhamty/CommandBlockerZ/releases"));
         }
     }
 }
