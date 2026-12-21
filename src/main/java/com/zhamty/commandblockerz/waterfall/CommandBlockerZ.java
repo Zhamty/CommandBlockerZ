@@ -1,0 +1,77 @@
+package com.zhamty.commandblockerz.waterfall;
+
+import com.zhamty.commandblockerz.core.managers.CommandsManager;
+import com.zhamty.commandblockerz.core.managers.ConfigManager;
+import com.zhamty.commandblockerz.core.managers.UpdateCheckerManager;
+import com.zhamty.commandblockerz.core.model.GlobalVariables;
+import com.zhamty.commandblockerz.core.model.internal.UpdateCheckerResult;
+import com.zhamty.commandblockerz.waterfall.listeners.PlayerListener;
+import com.zhamty.commandblockerz.waterfall.listeners.ServerListener;
+import com.zhamty.commandblockerz.waterfall.utils.MessagesUtils;
+import net.md_5.bungee.api.ProxyServer;
+import net.md_5.bungee.api.plugin.Plugin;
+import net.md_5.bungee.api.plugin.PluginDescription;
+import net.md_5.bungee.api.plugin.PluginManager;
+
+public class CommandBlockerZ extends Plugin {
+
+    public String prefix = "&8[&bEasy&9CommandBlocker&8]";
+    private PluginDescription pdfFile = getDescription();
+    public String version = pdfFile.getVersion();
+
+    private CommandsManager commandsManager;
+    private ConfigManager configManager;
+    private UpdateCheckerManager updateCheckerManager;
+
+    public void onEnable(){
+        getProxy().registerChannel(GlobalVariables.bungeeMainChannel);
+        this.configManager = new ConfigManager(this.getDataFolder().toPath(),"bungee-config.yml","config.yml",true);
+        this.configManager.registerConfig();
+        this.configManager.checkMessagesUpdate();
+        commandsManager = new CommandsManager(configManager.getConfig());
+        registerCommands();
+        registerEvents();
+
+        ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eHas been enabled! &fVersion: "+version));
+        ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eThanks for using my plugin!   &f~Ajneb97"));
+
+        updateCheckerManager = new UpdateCheckerManager(version);
+        updateMessage(updateCheckerManager.check());
+    }
+
+    public void onDisable(){
+        ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &eHas been disabled! &fVersion: "+version));
+    }
+    public void customReload(){
+        configManager.registerConfig();
+        this.commandsManager.load(configManager.getConfig());
+    }
+
+    public void registerCommands(){
+        ProxyServer.getInstance().getPluginManager().registerCommand(this, new MainCommand(this));
+    }
+
+    public void registerEvents() {
+        PluginManager pm = getProxy().getPluginManager();
+        pm.registerListener(this, new PlayerListener(this));
+        pm.registerListener(this, new ServerListener(this));
+    }
+
+    public CommandsManager getCommandsManager() {
+        return commandsManager;
+    }
+
+    public void updateMessage(UpdateCheckerResult result){
+        if(!result.isError()){
+            String latestVersion = result.getLatestVersion();
+            if(latestVersion != null){
+                ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage("&cThere is a new version available. &e(&7"+latestVersion+"&e)"));
+                ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage("&cYou can download it at: &fhttps://modrinth.com/plugin/easy-command-blocker"));
+            }
+        }else{
+            ProxyServer.getInstance().getConsole().sendMessage(MessagesUtils.getColoredMessage(prefix+" &cError while checking update."));
+        }
+    }
+
+
+}

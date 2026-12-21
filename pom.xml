@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>ecb.ajneb97</groupId>
-    <artifactId>EasyCommandBlocker</artifactId>
-    <version>1.20.1</version>
+    <groupId>com.zhamty.commandblockerz</groupId>
+    <artifactId>CommandBlockerZ</artifactId>
+    <version>2.0.0</version>
     <packaging>jar</packaging>
 
     <properties>
@@ -96,8 +96,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.8.1</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>21</source>
+                    <target>21</target>
                 </configuration>
             </plugin>
             <plugin>
@@ -116,11 +116,11 @@
                             <relocations>
                                 <relocation>
                                     <pattern>org.simpleyaml</pattern>
-                                    <shadedPattern>ecb.ajneb97.libs.simpleyaml</shadedPattern>
+                                    <shadedPattern>com.zhamty.commandblockerz.libs.simpleyaml</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>org.yaml.snakeyaml</pattern>
-                                    <shadedPattern>ecb.ajneb97.libs.snakeyaml</shadedPattern>
+                                    <shadedPattern>com.zhamty.commandblockerz.libs.snakeyaml</shadedPattern>
                                 </relocation>
                             </relocations>
                         </configuration>

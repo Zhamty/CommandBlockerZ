@@ -1,11 +1,11 @@
-main: ecb.ajneb97.spigot.EasyCommandBlocker
+main: com.zhamty.commandblockerz.spigot.CommandBlockerZ
 version: ${project.version}
-name: EasyCommandBlocker
+name: CommandBlockerZ
 api-version: 1.13
 softdepend: [ViaVersion,ProtocolLib]
 author: Ajneb97
 
 commands:
   easycommandblocker:
-    description: Main command of EasyCommandBlocker
+    description: Main command of CommandBlockerZ
     aliases: [ecb]
